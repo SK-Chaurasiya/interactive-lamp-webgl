@@ -32,9 +32,10 @@ An interactive Three.js lighting-store prototype built around a single shared We
 
 ---
 
-## Project Structure </br>
-interactive-lamp-webgl/ </br>
-├── index.html                   # Storefront markup, 6-card collection, and bag drawer
+## Project Structure 
+<br>
+interactive-lamp-webgl/ <br>
+├── index.html                   # Storefront markup, 6-card collection, and bag drawer <br>
 ├── src/
 │   ├── main.js                  # Three.js scene, procedural lamps, physics, audio & UI logic
 │   └── style.css                # Dark editorial theme, responsive grids & safe-area rules
