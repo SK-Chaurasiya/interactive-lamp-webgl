@@ -36,15 +36,15 @@ An interactive Three.js lighting-store prototype built around a single shared We
 <br>
 interactive-lamp-webgl/ <br>
 ├── index.html                   # Storefront markup, 6-card collection, and bag drawer <br>
-├── src/
-│   ├── main.js                  # Three.js scene, procedural lamps, physics, audio & UI logic
-│   └── style.css                # Dark editorial theme, responsive grids & safe-area rules
-├── scripts/
-│   └── validate-project.mjs     # Dependency-free source & layout validator
-├── vite.config.js               # Relative base path config for static hosting
-├── package.json                 # Dependencies and scripts
-├── start.bat / start.sh         # Local launch helpers
-└── legacy-*                     # Archived original reference files (not part of active build)
+├── src/ <br>
+│   ├── main.js                  # Three.js scene, procedural lamps, physics, audio & UI logic <br>
+│   └── style.css                # Dark editorial theme, responsive grids & safe-area rules <br>
+├── scripts/ <br>
+│   └── validate-project.mjs     # Dependency-free source & layout validator <br>
+├── vite.config.js               # Relative base path config for static hosting <br>
+├── package.json                 # Dependencies and scripts <br>
+├── start.bat / start.sh         # Local launch helpers <br>
+└── legacy-*                     # Archived original reference files (not part of active build) <br>
 
 ---
 
