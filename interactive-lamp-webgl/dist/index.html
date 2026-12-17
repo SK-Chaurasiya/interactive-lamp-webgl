@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101617" />
+    <meta
+      name="description"
+      content="Explore Lumi Studio: sculptural table lamps, modern task lighting and interactive 3D product views."
+    />
+    <title>Lumi Studio | Modern Lighting Objects</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101617'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23D6A16D' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A16D'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CR_3zemH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpcA_ZLd.css">
+  </head>
+
+  <body>
+    <!-- Main page container: all content remains in normal document flow for mobile scrolling. -->
+    <main class="app-shell">
+      <!-- Brand header and prototype bag summary. -->
+      <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="Lumi home">
+          <span class="wordmark-mark" aria-hidden="true"><span></span></span>
+          <span>LUMI<span class="wordmark-period">.</span></span>
+        </a>
+        <div class="header-actions">
+          <div class="header-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIGHTING OBJECTS</span>
+            <span class="header-divider" aria-hidden="true"></span>
+            <span>EST. 2026</span>
+          </div>
+          <button
+            class="bag-button"
+            id="bag-button"
+            type="button"
+            aria-label="Open shopping bag"
+            aria-expanded="false"
+            aria-controls="bag-drawer"
+          >
+            BAG <span id="bag-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Prototype shopping bag drawer. -->
+      <aside
+        class="bag-drawer"
+        id="bag-drawer"
+        aria-label="Shopping bag"
+        hidden
+      >
+        <div class="bag-drawer-header">
+          <div>
+            <p class="eyebrow">PROTOTYPE BAG</p>
+            <h2>Your selection</h2>
+          </div>
+          <button
+            class="bag-close-button"
+            id="bag-close-button"
+            type="button"
+            aria-label="Close shopping bag"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="bag-drawer-body" id="bag-items"></div>
+        <div class="bag-drawer-footer">
+          <div class="bag-subtotal-row">
+            <span>SUBTOTAL (DEMO)</span>
+            <strong id="bag-subtotal">$0</strong>
+          </div>
+          <p class="bag-demo-note">
+            Prototype showcase only — no checkout, payment, or inventory backend
+            connected.
+          </p>
+          <div class="bag-drawer-actions">
+            <button
+              class="bag-clear-button"
+              id="bag-clear-button"
+              type="button"
+            >
+              Clear bag
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Featured product experience: editorial copy, product controls and the live 3D viewer. -->
+      <section class="experience-grid" id="top" aria-labelledby="page-title">
+        <div class="editorial-column">
+          <div class="intro-copy">
+            <p class="eyebrow"><span>01</span> A DESK COMPANION</p>
+            <h1 id="page-title">
+              A little light.<br /><em>A lot of character.</em>
+            </h1>
+            <p class="intro-description" id="intro-description">
+              Meet Lumi. A small lamp with a pull-cord, a point of view, and a
+              surprisingly good sense of atmosphere.
+            </p>
+            <div class="interaction-hint" id="interaction-hint">
+              <span class="hint-icon" aria-hidden="true">↘</span>
+              <span
+                ><strong>Give the cord a pull</strong><br />Or use the controls
+                below.</span
+              >
+            </div>
+          </div>
+
+          <div class="featured-product-line">
+            <div class="featured-product-copy">
+              <span class="control-label"
+                >CURRENTLY VIEWING
+                <span id="active-product-code">L—001</span></span
+              >
+              <strong id="active-product-name">Lumi Character Lamp</strong>
+              <span id="active-product-meta"
+                >Ceramic shade · warm dimmable LED</span
+              >
+            </div>
+            <div class="featured-product-action">
+              <strong id="active-product-price">$89</strong>
+              <button
+                id="featured-add-to-bag"
+                class="featured-add-button"
+                type="button"
+              >
+                ADD TO BAG <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accessible HTML controls remain available even if WebGL is unavailable. -->
+          <section class="control-panel" aria-labelledby="controls-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MAKE IT YOURS</p>
+                <h2 id="controls-title">Lamp controls</h2>
+              </div>
+              <span class="panel-index">01 / 06</span>
+            </div>
+
+            <div class="power-row">
+              <div class="power-copy">
+                <span class="control-label">POWER</span>
+                <span class="power-state" id="power-state" aria-live="polite"
+                  >Currently off</span
+                >
+              </div>
+              <button
+                class="power-button"
+                id="power-toggle"
+                type="button"
+                aria-pressed="false"
+                aria-label="Turn lamp on"
+              >
+                <span class="power-button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 2.75v8.5M6.35 5.9a8 8 0 1 0 11.3 0"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <span id="power-button-label">Turn on</span>
+              </button>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <div class="control-group">
+              <div class="control-heading">
+                <label for="brightness">Brightness</label>
+                <output id="brightness-value" for="brightness">72%</output>
+              </div>
+              <input
+                id="brightness"
+                class="range-control"
+                type="range"
+                min="10"
+                max="100"
+                value="72"
+                step="1"
+              />
+              <div class="range-ends"><span>SOFT</span><span>BRIGHT</span></div>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <fieldset class="control-group temperature-group">
+              <legend>Light temperature</legend>
+              <div
+                class="temperature-options"
+                role="group"
+                aria-label="Light temperature"
+              >
+                <button
+                  class="temperature-option is-active"
+                  type="button"
+                  data-temperature="warm"
+                  aria-pressed="true"
+                >
+                  <span
+                    class="temperature-swatch warm-swatch"
+                    aria-hidden="true"
+                  ></span>
+                  <span>Warm</span>
+                </button>
+                <button
+                  class="temperature-option"
+                  type="button"
+                  data-temperature="neutral"
+                  aria-pressed="false"
+                >
+                  <span
+                    class="temperature-swatch neutral-swatch"
+                    aria-hidden="true"
+                  ></span>
+                  <span>Neutral</span>
+                </button>
+                <button
+                  class="temperature-option"
+                  type="button"
+                  data-temperature="cool"
+                  aria-pressed="false"
+                >
+                  <span
+                    class="temperature-swatch cool-swatch"
+                    aria-hidden="true"
+                  ></span>
+                  <span>Cool</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="control-divider"></div>
+
+            <fieldset class="control-group shade-group">
+              <legend>Shade finish</legend>
+              <div class="shade-options" role="group" aria-label="Shade colour">
+                <button
+                  class="shade-option is-active"
+                  type="button"
+                  data-shade="#D6A16D"
+                  aria-label="Clay shade"
+                  aria-pressed="true"
+                  style="--swatch: #d6a16d"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#91A69B"
+                  aria-label="Sage shade"
+                  aria-pressed="false"
+                  style="--swatch: #91a69b"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#B7A1D0"
+                  aria-label="Lavender shade"
+                  aria-pressed="false"
+                  style="--swatch: #b7a1d0"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#D77C6B"
+                  aria-label="Terracotta shade"
+                  aria-pressed="false"
+                  style="--swatch: #d77c6b"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#E7E1D4"
+                  aria-label="Chalk shade"
+                  aria-pressed="false"
+                  style="--swatch: #e7e1d4"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#D9D0BF"
+                  aria-label="Champagne finish"
+                  aria-pressed="false"
+                  style="--swatch: #d9d0bf"
+                ></button>
+                <button
+                  class="shade-option"
+                  type="button"
+                  data-shade="#45524E"
+                  aria-label="Graphite finish"
+                  aria-pressed="false"
+                  style="--swatch: #45524e"
+                ></button>
+              </div>
+            </fieldset>
+
+            <div class="panel-footer">
+              <div class="sound-setting">
+                <div class="sound-intro">
+                  <span class="sound-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M4 10v4h3l4 3V7l-4 3H4Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="sound-copy">
+                    <strong>Sound effects</strong>
+                    <small id="sound-description" aria-live="polite"
+                      >Optional switch clicks and cord response</small
+                    >
+                  </span>
+                </div>
+                <button
+                  class="sound-toggle"
+                  id="sound-toggle"
+                  type="button"
+                  aria-pressed="false"
+                  aria-describedby="sound-description"
+                >
+                  <span id="sound-toggle-label">Enable sound</span>
+                  <span class="sound-toggle-state" id="sound-toggle-state"
+                    >OFF</span
+                  >
+                </button>
+              </div>
+              <div class="panel-footer-bottom">
+                <span class="audio-note"
+                  >Generated locally · no audio files loaded</span
+                >
+                <button
+                  class="text-button reset-button"
+                  id="reset-button"
+                  type="button"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 11a8 8 0 1 1 2.1 5.4M4 5v6h6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>Reset lamp</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <p class="small-note">
+            Made for curiosity. Sound effects are optional and can be enabled at
+            any time.
+          </p>
+        </div>
+
+        <!-- Three.js canvas and non-interactive viewer overlays. -->
+        <section class="stage-panel" aria-label="Interactive 3D lamp scene">
+          <div class="stage-topline">
+            <span class="stage-tag"
+              ><span class="stage-tag-dot"></span> LIVE 3D SCENE</span
+            >
+            <span class="stage-coordinate" id="stage-interaction-label"
+              >DRAG CORD TO SWITCH · DRAG SCENE TO ROTATE</span
+            >
+          </div>
+          <div class="stage-viewport" id="stage-viewport">
+            <p class="visually-hidden" id="viewer-instructions">
+              Use a mouse or touch drag to rotate the lamp. With this viewer
+              focused, use the arrow keys to rotate, Home to reset, and Space to
+              switch Lumi on or off.
+            </p>
+            <canvas
+              id="lamp-canvas"
+              aria-label="Interactive 3D lamp viewer"
+              aria-describedby="viewer-instructions"
+              role="group"
+              tabindex="0"
+            ></canvas>
+            <div class="viewer-hud">
+              <div class="viewer-orientation" id="viewer-orientation">
+                <div class="viewer-orientation-copy">
+                  <span>VIEW ANGLE</span>
+                  <output id="rotation-readout">000°</output>
+                </div>
+                <div class="viewer-compass" aria-hidden="true">
+                  <span class="compass-north">N</span
+                  ><span class="compass-east">E</span>
+                  <span class="compass-south">S</span
+                  ><span class="compass-west">W</span>
+                  <span class="compass-needle" id="compass-needle"></span>
+                  <span class="compass-center"></span>
+                </div>
+              </div>
+              <button
+                class="viewer-reset"
+                id="viewer-reset"
+                type="button"
+                title="Reset 3D view"
+              >
+                RESET VIEW <span aria-hidden="true">↺</span>
+              </button>
+            </div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <div class="stage-corner-note" aria-hidden="true">
+              <span class="corner-line"></span>
+              <span id="stage-product-mark"
+                >LUMI / 001<br />A LITTLE WONDER</span
+              >
+            </div>
+            <div class="stage-bottomline">
+              <span class="scene-status" aria-live="polite"
+                ><span class="status-indicator" id="status-indicator"></span
+                ><span id="scene-status-text">LUMI IS RESTING</span></span
+              >
+              <span class="drag-note" id="stage-drag-note"
+                ><span aria-hidden="true">↕</span> DRAG THE CORD</span
+              >
+            </div>
+            <div
+              class="webgl-fallback"
+              id="webgl-fallback"
+              hidden
+              role="status"
+            >
+              <div class="fallback-lamp" aria-hidden="true">
+                <div class="fallback-shade"></div>
+                <div class="fallback-neck"></div>
+                <div class="fallback-base"></div>
+              </div>
+              <strong>3D view unavailable</strong>
+              <span
+                >Your browser or device could not start WebGL. Use the controls
+                to explore the lamp state.</span
+              >
+            </div>
+          </div>
+          <div class="stage-caption">
+            <span id="stage-caption-code">FORM STUDY / L-001</span>
+            <span>CRAFTED IN LIGHT &amp; CODE</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- Product catalogue cards select the corresponding live 3D model. -->
+      <section
+        class="collection-section"
+        id="collection"
+        aria-labelledby="collection-title"
+      >
+        <div class="collection-heading">
+          <div>
+            <p class="eyebrow"><span>02</span> THE LIGHTING COLLECTION</p>
+            <h2 id="collection-title">Objects with <em>presence.</em></h2>
+            <p class="collection-description">
+              Six considered forms. Designed for the slower corners of everyday
+              life.
+            </p>
+          </div>
+          <span class="collection-count"
+            >06 OBJECTS <span>·</span> NEW SEASON</span
+          >
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card is-selected" data-product-card="lumi">
+            <div class="product-art product-art-lumi">
+              <span class="product-number">L—001 / COMPANION</span>
+              <span class="product-art-badge">PULL-CORD</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Character ceramic desk lamp with a pull-cord"
+              >
+                <defs>
+                  <linearGradient id="lumi-shade" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e5b988" />
+                    <stop offset=".65" stop-color="#c6915f" />
+                    <stop offset="1" stop-color="#7c5636" />
+                  </linearGradient>
+                  <linearGradient id="lumi-metal" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#5c6862" />
+                    <stop offset=".5" stop-color="#a5b0a7" />
+                    <stop offset="1" stop-color="#3b4642" />
+                  </linearGradient>
+                </defs>
+                <ellipse
+                  cx="180"
+                  cy="232"
+                  rx="86"
+                  ry="16"
+                  fill="#d6a16d"
+                  opacity=".14"
+                />
+                <path
+                  d="M128 214c0-8 23-14 52-14s52 6 52 14v11c0 8-23 14-52 14s-52-6-52-14z"
+                  fill="url(#lumi-metal)"
+                />
+                <path d="M172 206V118h16v88z" fill="url(#lumi-metal)" />
+                <path
+                  d="M144 58h72l32 63H112z"
+                  fill="url(#lumi-shade)"
+                  stroke="#edd0ad"
+                  stroke-opacity=".35"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M158 96q6 8 12 0M190 96q6 8 12 0"
+                  fill="none"
+                  stroke="#1d2624"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M174 106q6 6 12 0"
+                  fill="none"
+                  stroke="#2a1f1b"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M138 121v58"
+                  fill="none"
+                  stroke="#5b6761"
+                  stroke-width="2.5"
+                />
+                <circle cx="138" cy="183" r="6.5" fill="#d6a16d" />
+              </svg>
+              <span class="product-art-foot">CERAMIC SHADE · PULL-CORD</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">00 / DESK COMPANION</p>
+                  <h3>Lumi Character Lamp</h3>
+                </div>
+                <strong>$89</strong>
+              </div>
+              <p>A characterful ceramic companion with a tactile pull-cord.</p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="lumi"
+                  aria-pressed="true"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="lumi"
+                  aria-label="Add Lumi Character Lamp to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-card="halo">
+            <div class="product-art product-art-halo">
+              <span class="product-number">L—002 / TABLE</span>
+              <span class="product-art-badge">NEW FORM</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Sculptural mushroom-shaped opal glass table lamp"
+              >
+                <defs>
+                  <linearGradient id="halo-glass" x1="0" y1="0" x2="1" y2=".7">
+                    <stop stop-color="#f6f2e8" />
+                    <stop offset=".45" stop-color="#c9c8b9" />
+                    <stop offset="1" stop-color="#898f83" />
+                  </linearGradient>
+                  <linearGradient id="halo-metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#d9c49f" />
+                    <stop offset=".5" stop-color="#89795f" />
+                    <stop offset="1" stop-color="#343c38" />
+                  </linearGradient>
+                  <radialGradient id="halo-glow">
+                    <stop stop-color="#e8cda6" stop-opacity=".24" />
+                    <stop offset="1" stop-color="#e8cda6" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse
+                  cx="180"
+                  cy="231"
+                  rx="104"
+                  ry="20"
+                  fill="url(#halo-glow)"
+                />
+                <ellipse
+                  cx="180"
+                  cy="224"
+                  rx="67"
+                  ry="11"
+                  fill="#0b1211"
+                  opacity=".38"
+                />
+                <path
+                  d="M126 211c0-9 24-16 54-16s54 7 54 16v10c0 9-24 16-54 16s-54-7-54-16z"
+                  fill="url(#halo-metal)"
+                />
+                <ellipse cx="180" cy="211" rx="54" ry="13" fill="#b6aa91" />
+                <path d="M169 203V121h22v82z" fill="url(#halo-metal)" />
+                <path
+                  d="M85 119c2-37 42-69 95-69s93 32 95 69c-20 21-57 30-95 30s-75-9-95-30z"
+                  fill="url(#halo-glass)"
+                  stroke="#f5f0e5"
+                  stroke-opacity=".45"
+                  stroke-width="2"
+                />
+                <ellipse cx="180" cy="119" rx="95" ry="14" fill="#d9d6ca" />
+                <ellipse
+                  cx="180"
+                  cy="121"
+                  rx="87"
+                  ry="9"
+                  fill="#4a514b"
+                  opacity=".55"
+                />
+                <ellipse
+                  cx="180"
+                  cy="125"
+                  rx="78"
+                  ry="6"
+                  fill="#f0eee3"
+                  opacity=".52"
+                />
+                <path
+                  d="M119 109c15-27 37-42 65-47"
+                  stroke="#fff"
+                  stroke-opacity=".45"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="product-art-foot"
+                >OPAL GLASS / BRUSHED CHAMPAGNE</span
+              >
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">01 / SOFT AMBIENT</p>
+                  <h3>Halo Mushroom</h3>
+                </div>
+                <strong>$119</strong>
+              </div>
+              <p>A sculpted opal diffuser with a quiet, warm presence.</p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="halo"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="halo"
+                  aria-label="Add Halo Mushroom to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-card="arc">
+            <div class="product-art product-art-arc">
+              <span class="product-number">L—003 / SCULPTURAL</span>
+              <span class="product-art-badge">DESIGN SERIES</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Brushed metal arc table lamp with a floating conical shade"
+              >
+                <defs>
+                  <linearGradient id="arc-metal" x1="0" y1="0" x2="1" y2=".2">
+                    <stop stop-color="#4f5b58" />
+                    <stop offset=".32" stop-color="#d4c4a5" />
+                    <stop offset=".58" stop-color="#8c8c7a" />
+                    <stop offset="1" stop-color="#343d39" />
+                  </linearGradient>
+                  <linearGradient id="arc-shade" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ebe1ce" />
+                    <stop offset=".6" stop-color="#b2a58f" />
+                    <stop offset="1" stop-color="#665f52" />
+                  </linearGradient>
+                  <radialGradient id="arc-glow">
+                    <stop stop-color="#d8b98d" stop-opacity=".2" />
+                    <stop offset="1" stop-color="#d8b98d" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse
+                  cx="188"
+                  cy="235"
+                  rx="121"
+                  ry="24"
+                  fill="url(#arc-glow)"
+                />
+                <ellipse
+                  cx="116"
+                  cy="225"
+                  rx="59"
+                  ry="12"
+                  fill="#0a1110"
+                  opacity=".4"
+                />
+                <path
+                  d="M116 207c0-9 24-16 54-16s54 7 54 16v15c0 9-24 16-54 16s-54-7-54-16z"
+                  fill="url(#arc-metal)"
+                />
+                <ellipse cx="170" cy="207" rx="54" ry="13" fill="#a9a18e" />
+                <path
+                  d="M170 197C165 150 160 123 174 90c11-27 40-42 78-42"
+                  fill="none"
+                  stroke="url(#arc-metal)"
+                  stroke-width="16"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M170 196C165 150 163 122 177 91c11-24 39-39 73-42"
+                  fill="none"
+                  stroke="#e0c99f"
+                  stroke-opacity=".58"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="248"
+                  cy="48"
+                  r="12"
+                  fill="#bca77f"
+                  stroke="#e4d2ad"
+                  stroke-opacity=".6"
+                  stroke-width="2"
+                />
+                <path d="M236 49l-5 16 51 12 5-16z" fill="#7a8178" />
+                <path
+                  d="M224 75l77 18-23 44-74-17z"
+                  fill="url(#arc-shade)"
+                  stroke="#e8dec9"
+                  stroke-opacity=".5"
+                  stroke-width="2"
+                />
+                <path d="M204 120l74 17" stroke="#d7c6a7" stroke-width="3" />
+                <path
+                  d="M246 72l26 7"
+                  stroke="#fff"
+                  stroke-opacity=".55"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="product-art-foot">CAST ALUMINIUM / CHAMPAGNE</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">02 / SCULPTURAL LIGHT</p>
+                  <h3>Forma Arc</h3>
+                </div>
+                <strong>$149</strong>
+              </div>
+              <p>An architectural curve balanced by a weighted metal base.</p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="arc"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="arc"
+                  aria-label="Add Forma Arc to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-card="axis">
+            <div class="product-art product-art-axis">
+              <span class="product-number">L—004 / TASK</span>
+              <span class="product-art-badge">STUDIO EDITION</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Minimal adjustable architectural desk lamp in graphite and warm brass"
+              >
+                <defs>
+                  <linearGradient
+                    id="axis-graphite"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2=".2"
+                  >
+                    <stop stop-color="#303a39" />
+                    <stop offset=".5" stop-color="#87938b" />
+                    <stop offset="1" stop-color="#202a29" />
+                  </linearGradient>
+                  <linearGradient id="axis-brass" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#dfc49a" />
+                    <stop offset=".55" stop-color="#9c805d" />
+                    <stop offset="1" stop-color="#555348" />
+                  </linearGradient>
+                  <linearGradient id="axis-shade" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#69756f" />
+                    <stop offset=".5" stop-color="#293331" />
+                    <stop offset="1" stop-color="#111918" />
+                  </linearGradient>
+                </defs>
+                <ellipse
+                  cx="178"
+                  cy="232"
+                  rx="112"
+                  ry="21"
+                  fill="#dec39b"
+                  opacity=".1"
+                />
+                <path
+                  d="M109 208c0-9 31-16 68-16s68 7 68 16v16c0 9-31 16-68 16s-68-7-68-16z"
+                  fill="url(#axis-graphite)"
+                />
+                <ellipse cx="177" cy="208" rx="68" ry="14" fill="#788078" />
+                <path
+                  d="M171 195V116"
+                  stroke="url(#axis-graphite)"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M166 190V122"
+                  stroke="#c2ad87"
+                  stroke-opacity=".62"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="171"
+                  cy="116"
+                  r="15"
+                  fill="url(#axis-brass)"
+                  stroke="#e6d2ae"
+                  stroke-opacity=".48"
+                  stroke-width="2"
+                />
+                <path
+                  d="M171 116L235 57"
+                  stroke="url(#axis-graphite)"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <circle cx="235" cy="57" r="11" fill="url(#axis-brass)" />
+                <path
+                  d="M235 57L274 77"
+                  stroke="url(#axis-brass)"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M259 57l60 21-10 45-65-20z"
+                  fill="url(#axis-shade)"
+                  stroke="#a9b0a3"
+                  stroke-opacity=".26"
+                  stroke-width="2"
+                />
+                <path
+                  d="M254 100l55 18"
+                  stroke="#d9bc8e"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M174 113L233 59"
+                  stroke="#c6a77e"
+                  stroke-opacity=".8"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle cx="171" cy="116" r="4" fill="#e5d4b1" />
+                <circle cx="235" cy="57" r="4" fill="#e5d4b1" />
+              </svg>
+              <span class="product-art-foot"
+                >GRAPHITE / SATIN BRASS DETAILS</span
+              >
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">03 / PRECISION TASK</p>
+                  <h3>Axis Task Light</h3>
+                </div>
+                <strong>$168</strong>
+              </div>
+              <p>Quietly engineered movement for focused work and reading.</p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="axis"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="axis"
+                  aria-label="Add Axis Task Light to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-card="nova">
+            <div class="product-art product-art-nova">
+              <span class="product-number">L—005 / PORTABLE</span
+              ><span class="product-art-badge">CORDLESS</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Compact portable opal lantern lamp"
+              >
+                <defs>
+                  <linearGradient id="nova-metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e0c9a4" />
+                    <stop offset=".55" stop-color="#92836a" />
+                    <stop offset="1" stop-color="#3d4943" />
+                  </linearGradient>
+                  <linearGradient id="nova-glass" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#fff9e9" />
+                    <stop offset="1" stop-color="#aeb5a9" />
+                  </linearGradient>
+                </defs>
+                <ellipse
+                  cx="180"
+                  cy="232"
+                  rx="82"
+                  ry="17"
+                  fill="#d7bd91"
+                  opacity=".12"
+                />
+                <path
+                  d="M119 211q61-20 122 0v13q-61 23-122 0z"
+                  fill="url(#nova-metal)"
+                />
+                <ellipse cx="180" cy="211" rx="61" ry="13" fill="#c5b28e" />
+                <path d="M145 205V113h70v92z" fill="url(#nova-metal)" />
+                <path
+                  d="M121 116q0-53 59-53t59 53q-59 24-118 0z"
+                  fill="url(#nova-glass)"
+                />
+                <ellipse cx="180" cy="116" rx="59" ry="12" fill="#eee8d9" />
+                <path
+                  d="M145 91q13-20 31-23"
+                  stroke="#fff"
+                  stroke-opacity=".55"
+                  stroke-width="5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="172"
+                  y="174"
+                  width="16"
+                  height="5"
+                  rx="2.5"
+                  fill="#303a36"
+                />
+                <circle cx="198" cy="183" r="3" fill="#e0bd8c" />
+                <ellipse
+                  cx="180"
+                  cy="198"
+                  rx="5"
+                  ry="2.5"
+                  fill="#26312d"
+                /></svg
+              ><span class="product-art-foot">CORDLESS / OPAL DIFFUSER</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">04 / PORTABLE AMBIENT</p>
+                  <h3>Nova Portable</h3>
+                </div>
+                <strong>$138</strong>
+              </div>
+              <p>
+                A cordless ambient light designed to move from desk to bedside.
+              </p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="nova"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="nova"
+                  aria-label="Add Nova Portable to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-card="linea">
+            <div class="product-art product-art-linea">
+              <span class="product-number">L—006 / LINEAR</span
+              ><span class="product-art-badge">NEW FORM</span>
+              <svg
+                viewBox="0 0 360 270"
+                role="img"
+                aria-label="Minimal linear bar desk lamp"
+              >
+                <defs>
+                  <linearGradient id="linea-metal" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#3c4945" />
+                    <stop offset=".45" stop-color="#c4ad86" />
+                    <stop offset="1" stop-color="#53615a" />
+                  </linearGradient>
+                </defs>
+                <ellipse
+                  cx="180"
+                  cy="232"
+                  rx="91"
+                  ry="16"
+                  fill="#c9b18d"
+                  opacity=".1"
+                />
+                <ellipse cx="180" cy="220" rx="65" ry="13" fill="#303b36" />
+                <path
+                  d="M125 210q55-17 110 0v13q-55 20-110 0z"
+                  fill="url(#linea-metal)"
+                />
+                <path
+                  d="M178 210V90"
+                  stroke="url(#linea-metal)"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M174 204V103"
+                  stroke="#cdb58e"
+                  stroke-opacity=".65"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <circle cx="180" cy="92" r="14" fill="#b79a70" />
+                <circle cx="180" cy="92" r="5" fill="#e2cca6" />
+                <path d="M92 82h176v20H92z" rx="8" fill="#4c5953" />
+                <path d="M100 102h160v7H100z" fill="#e7dfce" />
+                <path
+                  d="M108 82h145"
+                  stroke="#fff"
+                  stroke-opacity=".35"
+                  stroke-width="3"
+                /></svg
+              ><span class="product-art-foot">LINEAR LED / GRAPHITE ALLOY</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">
+                <div>
+                  <p class="product-category">05 / PRECISION LIGHT</p>
+                  <h3>Linea Bar Light</h3>
+                </div>
+                <strong>$194</strong>
+              </div>
+              <p>A minimal architectural bar with a precise downward wash.</p>
+              <div class="product-card-actions">
+                <button
+                  class="view-product-button"
+                  type="button"
+                  data-view-product="linea"
+                >
+                  VIEW IN 3D <span>↗</span></button
+                ><button
+                  class="add-product-button"
+                  type="button"
+                  data-add-product="linea"
+                  aria-label="Add Linea Bar Light to bag"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="collection-footnote">
+          <span>THOUGHTFUL MATERIALS. CONSIDERED LIGHT.</span
+          ><span>SELECT A FORM TO EXPLORE IT IN THE 3D VIEWER ↑</span>
+        </div>
+      </section>
+
+      <div
+        class="commerce-toast"
+        id="commerce-toast"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- WHD Studio attribution and page navigation. -->
+      <footer class="site-footer">
+        <span>WHD STUDIO / DIGITAL EXPERIENCES</span>
+        <a
+          href="https://thewhdstudio.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >THE WHD STUDIO ↗</a
+        >
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
