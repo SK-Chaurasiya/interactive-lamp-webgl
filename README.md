@@ -2,7 +2,7 @@
 
 An interactive Three.js lighting-store prototype built around a single shared WebGL 2 product viewer. It features the original pull-cord **Lumi Character Lamp** alongside five procedurally generated modern lamp designs, real-time lighting and finish controls, optional Web Audio sound effects, and a demo shopping bag drawer.
 
-> **Live Demo:** `https://your-site-name.netlify.app` *(update with your Netlify URL)*  
+> **Live Demo:** [https://lamp-studio.netlify.app/](https://lamp-studio.netlify.app/)
 > **Studio:** [The WHD Studio](https://thewhdstudio.com/)
 
 ---
